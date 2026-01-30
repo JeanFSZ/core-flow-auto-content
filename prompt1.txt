@@ -1,0 +1,44 @@
+
+Task List:
+
+Create requirements.txt in the root directory.
+
+It must include: requests, pydantic, loguru, beautifulsoup4, playwright, ultralytics (for YOLO), opencv-python-headless.
+
+Crucial: For the AI/Image stack, specify diffusers, transformers, accelerate.
+
+Crucial: Do not include generic torch; we will install the nightly build manually later. Add a comment reminding the user to install PyTorch Nightly first.
+
+Include moviepy and imageio-ffmpeg for rendering.
+
+Create config/settings.py.
+
+Use pathlib for all paths. Define BASE_DIR, OUTPUT_DIR, TEMP_DIR.
+
+Add a setting FFMPEG_ENCODER = "h264_videotoolbox" (This is non-negotiable for M4 speed).
+
+Add OLLAMA_API_URL = "http://localhost:11434/api/generate".
+
+Add TIKTOK_SUBTITLE_STYLE string (Yellow text, black outline, bold).
+
+Create check_system.py in the root directory.
+
+This script must act as a "Health Check."
+
+Check 1: Python Version (Must be >= 3.10).
+
+Check 2: Apple Metal (MPS). Import torch and check torch.backends.mps.is_available().
+
+Check 3: FFmpeg Hardware Acceleration. Run ffmpeg -codecs via subprocess and grep for videotoolbox.
+
+Check 4: Ollama Connectivity. Ping the localhost API.
+
+Print a clean "✅ PASS" or "❌ FAIL" report for each.
+
+Implementation Details:
+
+Use pathlib everywhere. No hardcoded string paths.
+
+Ensure check_system.py handles exceptions gracefully (e.g., if FFmpeg is missing, don't crash, just report FAIL).
+
+Execute these tasks and generate the code for these 3 files.

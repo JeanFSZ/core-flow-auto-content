@@ -1,0 +1,8 @@
+Service,Recommended Model,License,Hardware Target,Critical Implementation Note
+LLM,Qwen 2.5 Coder 32B,Apache 2.0,GPU/RAM,Use Q4_K_M GGUF via Ollama. Fallback to 14B if RAM < 32GB.
+Vision,RT-DETR (ResNet),Apache 2.0,GPU (MPS),NMS-free architecture avoids MPS bottlenecks. Avoids AGPL YOLOv8.
+Assets,SDXL Lightning,OpenRAIL++,GPU (MPS),Use 4-step inference for sub-2s generation.
+Code,Pygments,BSD,CPU,Use for deterministic syntax highlighting (faster than Carbon).
+TTS,MeloTTS,MIT,CPU,Run on CPU to avoid MPS Conv1d bug. Fallback to Piper.
+Subtitles,MLX-Whisper,MIT,ANE/GPU,Uses Apple MLX framework for 10x speedup over PyTorch.
+Render,FFmpeg,LGPL,Media Engine,Mandatory flag: -c:v h264_videotoolbox.
